@@ -1,0 +1,159 @@
+panels 29 of 29 incomplete []
+
+Medians over panels, h = 1
+                 bad  repeat  longest  coverage  worst  width  score  mean_bad  valid
+m                                                                                    
+aci            0.177   0.519     8.55     0.901  0.408  0.835  0.931     0.191      5
+batchpi        0.235   0.602    13.85     0.891  0.396  0.825  0.980     0.233      2
+cojer          0.082   0.410     6.75     0.932  0.271  1.059  1.029     0.100     20
+janet          0.100   0.158     3.75     0.918  0.284  0.860  0.851     0.098     29
+janet_own      0.100   0.287     5.10     0.917  0.295  0.836  0.843     0.100     28
+main           0.098   0.158     3.80     0.911  0.265  0.834  0.841     0.097     29
+maxall         0.000   0.000     0.00     0.998  0.025  4.466  3.137     0.001     29
+pilot          0.099   0.173     4.55     0.906  0.271  0.863  0.891     0.097     29
+pilot_series   0.164   0.347     7.80     0.899  0.299  0.809  0.878     0.165      6
+scp            0.203   0.569    11.75     0.898  0.394  0.813  0.937     0.197      5
+static         0.107   0.419     7.65     0.924  0.290  1.000  1.000     0.104     26
+static_aci     0.099   0.355     6.45     0.917  0.284  0.973  0.986     0.097     29
+static_season  0.107   0.395     9.40     0.915  0.286  0.974  0.992     0.105     23
+tod            0.182   0.504    14.35     0.898  0.337  0.797  0.911     0.179      6
+tow            0.175   0.482    14.00     0.898  0.313  0.808  0.916     0.176      7
+wtqa           0.182   0.205     3.60     0.899  0.366  0.877  0.922     0.173      4
+wtqa_peer      0.015   0.040     1.85     0.899  0.153  0.794  0.852     0.035     25
+
+V  validity of main: 29/29 panels at 12.5% or less, mean 0.0971: PASS
+
+Primary tests, one family, Holm, level 0.01
+               outcome    against better  median_gain   effect        p    holm  supported
+0    calibration error        scp  28/29      0.09965  0.98621  0.00000  0.0000       True
+1    calibration error        aci  29/29      0.07441  1.00000  0.00000  0.0000       True
+2    calibration error        tod  28/29      0.08007  0.98161  0.00000  0.0000       True
+3    calibration error        tow  28/29      0.07387  0.98161  0.00000  0.0000       True
+4    calibration error      cojer  28/29      0.05344  0.99540  0.00000  0.0000       True
+5    calibration error    batchpi  28/29      0.13216  0.99080  0.00000  0.0000       True
+6    calibration error       wtqa  29/29      0.07488  1.00000  0.00000  0.0000       True
+7   repeated bad steps     static  29/29      0.27067  1.00000  0.00000  0.0000       True
+8   repeated bad steps  janet_own  28/29      0.14823  0.98621  0.00000  0.0000       True
+9   repeated bad steps      janet  18/29      0.00620  0.38851  0.03444  0.0592      False
+10      interval score     static  29/29      0.17329  1.00000  0.00000  0.0000       True
+11      interval score  janet_own  25/29      0.00841  0.73333  0.00013  0.0004       True
+12      interval score      janet  18/29      0.00376  0.40230  0.02960  0.0592      False
+
+C1 better calibrated than all seven interval methods without whole-step control: SUPPORTED
+C2 against static whole-step calibration : repeats SUPPORTED | interval score SUPPORTED | claim SUPPORTED
+C3 against JANET, own history : repeats SUPPORTED | interval score SUPPORTED | claim SUPPORTED
+C4 against JANET, own and panel history : repeats NOT SUPPORTED | interval score NOT SUPPORTED | claim NOT SUPPORTED
+
+Friedman, calibration error: p = 2.91e-42, 29 panels, 12 methods, Nemenyi critical difference 3.09
+m
+static_aci     2.28
+main           2.38
+janet          2.79
+janet_own      3.93
+static         5.03
+cojer          7.31
+tow            8.43
+aci            8.48
+wtqa           8.59
+tod            8.64
+scp            9.34
+batchpi       10.79
+
+Friedman, interval score: p = 2.11e-33, 29 panels, 12 methods, Nemenyi critical difference 3.09
+m
+main           2.34
+janet_own      3.31
+janet          4.38
+tod            4.81
+tow            5.05
+aci            6.24
+wtqa           6.34
+scp            7.17
+static_aci     8.28
+batchpi        8.41
+static        10.45
+cojer         11.21
+
+Sensitivity: one value per data source
+               outcome    against better  median_gain   effect        p     holm  supported
+0    calibration error        scp  22/23      0.08446  0.97826  0.00000  0.00000       True
+1    calibration error        aci  23/23      0.06781  1.00000  0.00000  0.00000       True
+2    calibration error        tod  22/23      0.08007  0.97101  0.00000  0.00000       True
+3    calibration error        tow  22/23      0.06729  0.97101  0.00000  0.00000       True
+4    calibration error      cojer  23/23      0.05451  1.00000  0.00000  0.00000       True
+5    calibration error    batchpi  22/23      0.12031  0.98551  0.00000  0.00000       True
+6    calibration error       wtqa  23/23      0.07488  1.00000  0.00000  0.00000       True
+7   repeated bad steps     static  23/23      0.24378  1.00000  0.00000  0.00000       True
+8   repeated bad steps  janet_own  22/23      0.14910  0.97826  0.00000  0.00000       True
+9   repeated bad steps      janet  16/23      0.00980  0.47826  0.02244  0.03009      False
+10      interval score     static  23/23      0.17706  1.00000  0.00000  0.00000       True
+11      interval score  janet_own  19/23      0.00841  0.67391  0.00173  0.00518       True
+12      interval score      janet  15/23      0.01026  0.51449  0.01504  0.03009      False
+
+Sensitivity: discovery panels only
+               outcome    against better  median_gain   effect        p     holm  supported
+0    calibration error        scp  15/15      0.10069  1.00000  0.00003  0.00040       True
+1    calibration error        aci  15/15      0.10054  1.00000  0.00003  0.00040       True
+2    calibration error        tod  15/15      0.07387  1.00000  0.00003  0.00040       True
+3    calibration error        tow  15/15      0.07387  1.00000  0.00003  0.00040       True
+4    calibration error      cojer  15/15      0.04206  1.00000  0.00003  0.00040       True
+5    calibration error    batchpi  14/15      0.13692  0.96667  0.00009  0.00040       True
+6    calibration error       wtqa  15/15      0.07488  1.00000  0.00003  0.00040       True
+7   repeated bad steps     static  15/15      0.30475  1.00000  0.00003  0.00040       True
+8   repeated bad steps  janet_own  15/15      0.14996  1.00000  0.00003  0.00040       True
+9   repeated bad steps      janet   9/15      0.00620  0.30000  0.16513  0.33026      False
+10      interval score     static  15/15      0.17329  1.00000  0.00003  0.00040       True
+11      interval score  janet_own  14/15      0.01092  0.76667  0.00336  0.01007      False
+12      interval score      janet   7/15     -0.00090  0.05000  0.44519  0.44519      False
+
+Sensitivity: confirmation panels only
+               outcome    against better  median_gain   effect        p     holm  supported
+0    calibration error        scp  13/14      0.08561  0.94286  0.00031  0.00214       True
+1    calibration error        aci  14/14      0.07069  1.00000  0.00006  0.00079       True
+2    calibration error        tod  13/14      0.08086  0.94286  0.00031  0.00214       True
+3    calibration error        tow  13/14      0.07368  0.94286  0.00031  0.00214       True
+4    calibration error      cojer  13/14      0.05397  0.98095  0.00012  0.00098       True
+5    calibration error    batchpi  14/14      0.11621  1.00000  0.00006  0.00079       True
+6    calibration error       wtqa  14/14      0.07449  1.00000  0.00006  0.00079       True
+7   repeated bad steps     static  14/14      0.24199  1.00000  0.00006  0.00079       True
+8   repeated bad steps  janet_own  13/14      0.10149  0.94286  0.00031  0.00214       True
+9   repeated bad steps      janet   9/14      0.00786  0.48571  0.05945  0.05945      False
+10      interval score     static  14/14      0.17820  1.00000  0.00006  0.00079       True
+11      interval score  janet_own  11/14      0.00603  0.65714  0.01477  0.04431      False
+12      interval score      janet  11/14      0.01994  0.58095  0.02899  0.05798      False
+
+Secondary: h = 6
+               outcome    against better  median_gain   effect        p     holm  supported
+0    calibration error        scp  27/29      0.11762  0.98161  0.00000  0.00000       True
+1    calibration error        aci  29/29      0.08255  1.00000  0.00000  0.00000       True
+2    calibration error        tod  28/29      0.11293  0.99080  0.00000  0.00000       True
+3    calibration error        tow  28/29      0.09865  0.99080  0.00000  0.00000       True
+4    calibration error      cojer  28/29      0.04587  0.99080  0.00000  0.00000       True
+5    calibration error    batchpi  29/29      0.13437  1.00000  0.00000  0.00000       True
+6    calibration error       wtqa  29/29      0.10641  1.00000  0.00000  0.00000       True
+7   repeated bad steps     static  20/29      0.04677  0.47586  0.01217  0.02433      False
+8   repeated bad steps  janet_own  20/29      0.03100  0.67356  0.00049  0.00244       True
+9   repeated bad steps      janet  10/29     -0.00864 -0.23678  0.86740  0.86740      False
+10      interval score     static  28/29      0.11097  0.98621  0.00000  0.00000       True
+11      interval score  janet_own  23/29      0.01012  0.54943  0.00430  0.01289      False
+12      interval score      janet  24/29      0.01152  0.63678  0.00099  0.00396       True
+
+Secondary: by forecaster, median bad-step rate and interval score of main
+                     bad  repeat  score
+fc      m                              
+lgbm    janet      0.101   0.154 -0.153
+        janet_own  0.102   0.290 -0.152
+        main       0.098   0.140 -0.172
+        static     0.104   0.432  0.000
+naive   janet      0.100   0.147 -0.185
+        janet_own  0.100   0.283 -0.215
+        main       0.098   0.154 -0.204
+        static     0.104   0.482  0.000
+nlinear janet      0.099   0.155 -0.148
+        janet_own  0.102   0.290 -0.166
+        main       0.098   0.155 -0.181
+        static     0.104   0.435  0.000
+ridge   janet      0.100   0.154 -0.134
+        janet_own  0.101   0.294 -0.138
+        main       0.098   0.159 -0.153
+        static     0.105   0.419  0.000

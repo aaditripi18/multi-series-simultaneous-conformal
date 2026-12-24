@@ -1,0 +1,2 @@
+# keep the exact bytes, so that the hashes in LOCK.txt hold on every system
+* -text

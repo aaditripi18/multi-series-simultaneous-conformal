@@ -1,0 +1,5 @@
+data_raw/
+results/study/
+__pycache__/
+*.pyc
+.venv/
