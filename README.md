@@ -37,6 +37,9 @@ All baselines are our own implementations of the published methods.
 | `panels/` | Scripts that download the sources and build the 29 panels |
 | `results/study_runs.csv.gz` | Results of all 1,160 runs for all 17 methods |
 | `results/study_analysis.txt` | Full output of the registered analysis |
+| `posthoc/` | Exploratory diagnostics made after the study (Appendix D of the paper). Not part of the protocol or of `LOCK.txt` |
+| `results/posthoc_runs.csv.gz` | Results of the diagnostics for all 1,160 runs |
+| `results/posthoc_panels.csv`, `results/posthoc_summary.json` | The same by panel, and the correlations and tests |
 | `STUDY_RESULTS.md` | Short summary of the verdicts |
 | `ENVIRONMENT.txt` | Package versions (Python 3.12.10, CPU only) |
 
@@ -53,6 +56,18 @@ python study/analyse.py study
 ```
 
 The output is the same as `results/study_analysis.txt`.
+
+## Exploratory diagnostics
+
+These were planned and computed after the results of the locked study were known. `posthoc/PLAN.md` was written before any of them was computed. They change no verdict.
+
+```
+python posthoc/summary.py
+```
+
+This recomputes the correlations and tests from `results/posthoc_runs.csv.gz`. To repeat the runs themselves, rebuild the panels and repeat the study as described below, then run `python posthoc/diagnostics.py` (about 26 minutes with eight processes). It needs the per-run files written by `study/run_study.py`. The files made by `unpack_results.py` do not contain the misses of each step, which it uses for its check.
+
+Main findings: the spread of the ratio of score to forecast is not related to the distance of the bad-step rate from 10%. Ridge has a better interval score than simple smoothing. A boosted-tree forecast shows no significant difference one step ahead and has fewer repeated failures six steps ahead.
 
 ## Run the tests
 
