@@ -9,7 +9,7 @@ def g(n,url,tries=4):
             with u.urlopen(u.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=240) as r,open(P(n)+'.t','wb') as f:
                 while b:=r.read(1<<20):f.write(b)
             os.replace(P(n)+'.t',P(n));return True
-        except Exception as e:err=repr(e)[:110];time.sleep(3*(k+1))
+        except Exception as e:err=repr(e)[:110];time.sleep((30 if '429' in err else 3)*(k+1))
     print('FAILED',n,err,flush=True);return False
 def many(L,w=4):
     with TP(w) as p:r=list(p.map(lambda a:g(*a),L))
@@ -32,13 +32,21 @@ def groundwater():
 def dwd_humidity():
     B='https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/moisture/historical/';g('dwd.html',B);F=re.findall(r'href="(stundenwerte_TF_(\d+)_(\d{8})_(\d{8})_hist\.zip)"',open(P('dwd.html'),encoding='latin1').read())
     return many([('dwd_'+f.split('_')[2]+'.zip',B+f) for f in draw([a for a,_,b,c in F if b<='20220101' and c>='20231231'],120)],6)
-def taxi():return many([(f'taxi_{m:02d}.parquet',f'https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2023-{m:02d}.parquet') for m in range(1,13)],4)
-def nyc311():return many([(f'n311_{y}.csv','https://data.cityofnewyork.us/resource/'+q.quote('erm2-nwe9.csv')+'?'+q.urlencode({'$select':'community_board,date_trunc_ymd(created_date) as d,count(*) as n','$where':f"created_date between '{y}-01-01T00:00:00' and '{y}-12-31T23:59:59'",'$group':'community_board,d','$limit':100000})) for y in range(2015,2023)],2)
+def taxi():
+    E=[31,28,31,30,31,30,31,31,30,31,30,31];D=[(m,a,min(a+4,E[m-1])) for m in range(1,13) for a in range(1,E[m-1]+1,5)]
+    return many([(f'taxi_{m:02d}_{a:02d}.csv','https://data.cityofnewyork.us/resource/4b4i-vvec.csv?'+q.urlencode({'$select':'pulocationid,date_trunc_ymd(tpep_pickup_datetime) as d,date_extract_hh(tpep_pickup_datetime) as h,count(*) as n','$where':f"tpep_pickup_datetime between '2023-{m:02d}-{a:02d}T00:00:00' and '2023-{m:02d}-{b:02d}T23:59:59'",'$group':'pulocationid,d,h','$limit':200000})) for m,a,b in D],3)
+def nyc311():
+    E=[31,28,31,30,31,30,31,31,30,31,30,31]
+    return many([(f'n311_{y}_{m:02d}.csv','https://data.cityofnewyork.us/resource/'+('76ig-c548' if y<2020 else 'erm2-nwe9')+'.csv?'+q.urlencode({'$select':'community_board,date_trunc_ymd(created_date) as d,count(*) as n','$where':f"created_date between '{y}-{m:02d}-01T00:00:00' and '{y}-{m:02d}-{29 if m==2 and y%4==0 else E[m-1]}T23:59:59'",'$group':'community_board,d','$limit':100000})) for y in range(2015,2023) for m in range(1,13)],4)
 PK='react lodash express axios chalk commander moment vue webpack typescript eslint jest mocha async bluebird underscore request uuid debug glob rxjs jquery redux yargs rimraf dotenv mongoose body-parser cors inquirer fs-extra semver minimist mkdirp classnames prop-types react-dom react-router react-redux styled-components prettier husky gulp grunt rollup postcss autoprefixer sass-loader css-loader style-loader html-webpack-plugin bootstrap three d3 chart.js socket.io ws mysql pg redis'.split()
-def npm():assert len(PK)==60,len(PK);return many([(f'npm_{p}_{y}.json',f'https://api.npmjs.org/downloads/range/{y}-01-01:{y}-12-31/{p}') for p in PK for y in range(2019,2023)],2)
+def npm():assert len(PK)==60,len(PK);return many([(f'npm_{p}_{y}.json',f'https://api.npmjs.org/downloads/range/{y}-01-01:{y}-12-31/{p}') for p in PK for y in range(2019,2023)],1)
 def stocks():return g('stocks.csv','https://raw.githubusercontent.com/plotly/datasets/master/all_stocks_5yr.csv')
 def ember_price():return g('ember.zip','https://files.ember-energy.org/public-downloads/price/outputs/european_wholesale_electricity_price_data_hourly.zip')
 def ieso_gen():return many([(f'ieso_{y}{m:02d}.csv',f'https://reports-public.ieso.ca/public/GenOutputCapabilityMonth/PUB_GenOutputCapabilityMonth_{y}{m:02d}.csv') for y in(2022,2023) for m in range(1,13)],4)
+def smhi_flow():
+    "first reserve"
+    from datetime import datetime as D;B='https://opendata-download-hydroobs.smhi.se/api/version/1.0/parameter/1';g('smhi_st.json',B+'.json');T=lambda y:D(y,1,1).timestamp()*1000
+    return many([(f'smhi_{s}.csv',B+f'/station/{s}/period/corrected-archive/data.csv') for s in draw([str(x['id']) for x in json.load(open(P('smhi_st.json'),encoding='utf8'))['station'] if x['from']<=T(2012) and x['to']>=T(2023)],150)],4)
 if __name__=='__main__':
     for n in sys.argv[1:]:
         t=time.time()

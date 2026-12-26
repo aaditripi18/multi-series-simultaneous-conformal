@@ -55,3 +55,13 @@ Same scales, score, window and calibration as SELC; only the forecast g_t change
 - lgbm_all: LightGBM with the inputs of ridge, long and onestep.
 Outcomes: rate, repeat rate, interval score, and the repeat rate at lag h, the share of bad steps followed by a bad step h steps later. Theorem 2 concerns the rate given the information at t-h, which includes the step h earlier but not the steps between. Lag-h repeats are also computed from the saved study results for SCP, Static, both JANET versions and SELC, at both horizons.
 Each variant is compared with SELC on repeat rate and score, Wilcoxon over the 29 panels, Holm over the ten tests. The same five variants are run on the ten new panels, so that a gain found on the 29 can be checked on data that did not suggest it.
+
+## Notes added after the downloads and before any model was fitted to the new panels (2026-12-26)
+- npm failed the size rule: 55 of its 60 series were near-duplicates and 4 remained. It was replaced by the first reserve, smhi_flow (daily discharge, 2012 to 2022, 150 stations with records over that period drawn with seed 1).
+- taxi: the monthly files could not be read on this computer. The same 2023 trip records were taken as hourly counts from the city's open data service (dataset 4b4i-vvec).
+- nyc311: the counts come from two datasets, 76ig-c548 up to 2019 and erm2-nwe9 from 2020.
+- groundwater: the service lists at most 20,000 stations, and the draw was made from those.
+- dwd_humidity: 2022 and 2023, latest 12,000 hours, as for every hourly panel.
+- The study's build rule applied to the raw files gave back all 29 locked panels exactly.
+- Code was tested on the development panel usgs_co only.
+- Added check, from a re-reading of the proofs: the first W ratios use constants computed from the first W scores. Theorem 2 therefore applies exactly only when the window no longer contains them, from step 2W+h of the stream on. The bad-step and repeat rates of the study methods are also computed on those steps alone, from the saved misses.
