@@ -43,6 +43,10 @@ All baselines are our own implementations of the published methods.
 | `review/` | Exploratory runs made after a review of the manuscript (Appendices D.3 to D.6). Not part of the protocol or of `LOCK.txt` |
 | `results/review_runs.json.gz` | Results of these 1,450 runs |
 | `results/review_panels.csv`, `results/review_summary.json` | The same by panel, and the medians and tests |
+| `strengthen/` | Exploratory validation on ten new panels, preprocessing on the training period only, six-step variants and further statistical tests (Sections 5.2 and 5.5, Appendices D.2, D.7 and D.8). Not part of the protocol or of `LOCK.txt` |
+| `results/strengthen_runs.csv.gz` | Results of these runs |
+| `results/strengthen_panels.csv`, `results/strengthen_summary.json` | The same by panel, and the medians and tests |
+| `results/strengthen_stats.json`, `results/strengthen_warmup.json`, `results/strengthen_timing.json` | Bootstrap intervals, permutation and sign tests; the warm-up check; computing times |
 | `STUDY_RESULTS.md` | Short summary of the verdicts |
 | `ENVIRONMENT.txt` | Package versions (Python 3.12.10, CPU only) |
 
@@ -85,6 +89,34 @@ python review/summary.py
 This recomputes the medians and tests from the saved runs. To repeat the runs, rebuild the panels and repeat the study as described below, then run `python review/runs.py` (about 70 minutes with ten processes).
 
 Main findings: JANET with a trimmed mean or a high order statistic as its panel input performs as well as SELC one step ahead. SELC stays close to its target at other levels, tolerances and windows. If the tolerance is doubled, split conformal intervals are sufficient on most panels.
+
+## Ten new panels and robustness checks
+
+`strengthen/PLAN.md` and the source list were committed before any of the new data were downloaded, and `strengthen/HASHES.txt` has the hashes of the plan, the code and the ten panels, committed before a model was fitted to them. Two sets of notes were added to the plan later and are dated there, so its present hash differs from the listed one; the listed version is in the commit history. The locked code is imported unchanged.
+
+```
+python strengthen/summary.py
+```
+
+This recomputes the medians and tests from `results/strengthen_runs.csv.gz`. To repeat the runs, rebuild the panels and repeat the study as described below, then:
+
+```
+python strengthen/get_panels.py uscrn_solar canada_flow groundwater dwd_humidity taxi nyc311 smhi_flow stocks ember_price ieso_gen
+python strengthen/build_panels.py new uscrn_solar canada_flow groundwater dwd_humidity taxi nyc311 smhi_flow stocks ember_price ieso_gen
+python strengthen/build_panels.py raw nn5 usgs_or usgs_pa webtraffic METR-LA PEMS-BAY aqs_42101 aqs_42602 aqs_WIND beijing london meteo opsd_load opsd_res pedestrian bdg_elec bdg_chw m5 covid cta crime crypto fx tides buoys asos bikeshare subway rivers
+python strengthen/runs.py U
+python strengthen/runs.py L
+python strengthen/runs.py H
+python strengthen/runs.py T
+python strengthen/robust_stats.py
+python strengthen/after_warmup.py
+```
+
+The parts are: `U` the ten new panels, `L` preprocessing on the training period only, `H` other forecasts six steps ahead, `T` computing time. The last two scripts need the per-run files of the study.
+
+Main findings: on the ten new panels, one step ahead, the median bad-step rate is 9.6% for SELC and 19.9% for split conformal, and the median repeat rate 16.9% and 59.5%. SELC has a slightly lower repeat rate than JANET with panel input there; the 29 panels of the study showed no such advantage, and claim C4 stays unsupported. Six steps ahead 61.5% of the bad steps of SELC are followed by another, and none of five other forecasts removes this clustering. Preprocessing on the training period only leaves the conclusions unchanged. A permutation test agrees with the Wilcoxon test on 12 of the 13 primary comparisons one step ahead; it does not support the interval-score part of C3 at the 0.01 level (adjusted p = 0.012).
+
+METR-LA has 8 of 40 runs in part `L`, because an outage leaves no eligible series at the other origins.
 
 ## Run the tests
 

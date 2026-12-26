@@ -65,3 +65,6 @@ Each variant is compared with SELC on repeat rate and score, Wilcoxon over the 2
 - The study's build rule applied to the raw files gave back all 29 locked panels exactly.
 - Code was tested on the development panel usgs_co only.
 - Added check, from a re-reading of the proofs: the first W ratios use constants computed from the first W scores. Theorem 2 therefore applies exactly only when the window no longer contains them, from step 2W+h of the stream on. The bad-step and repeat rates of the study methods are also computed on those steps alone, from the saved misses.
+
+## Notes added during the runs (2026-12-26)
+- Section L, METR-LA: with the missing-value rule applied to the training period only, no series has less than 5% missing at the origins 40, 45, 50 and 55%, because of an outage near the start of this short record. The 32 runs at those origins cannot be made and are logged as FAIL. Only the origin 60% (118 series, 8 runs) is available. The rule was not changed. The panel value is the mean of those 8 runs.

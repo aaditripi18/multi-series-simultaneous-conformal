@@ -1,6 +1,7 @@
 data_raw/
 results/study/
 results/review/
+results/strengthen/
 __pycache__/
 *.pyc
 .venv/
