@@ -1,0 +1,24 @@
+{
+ "panel": "covid",
+ "series": 55,
+ "rank": 55,
+ "W": 183,
+ "steps": 367,
+ "ours": {
+  "outside": 0.0326975476839237,
+  "again": 0.08333333333333333
+ },
+ "largest relative difference of the scores": 4.230895787962888e-15,
+ "authors, upper quantile only": {
+  "outside": 0.043596730245231606,
+  "again": 0.125,
+  "median radius relative to ours": 0.9852327423685475,
+  "rank correlation of radii": 0.8407043295701504
+ },
+ "authors, default two-sided": {
+  "outside": 0.07356948228882834,
+  "again": 0.14814814814814814,
+  "median radius relative to ours": 0.9952865597927194,
+  "rank correlation of radii": 0.8342550315497543
+ }
+}

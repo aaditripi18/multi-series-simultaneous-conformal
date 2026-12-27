@@ -40,13 +40,15 @@ All baselines are our own implementations of the published methods.
 | `posthoc/` | Exploratory diagnostics made after the study (Appendix D of the paper). Not part of the protocol or of `LOCK.txt` |
 | `results/posthoc_runs.csv.gz` | Results of the diagnostics for all 1,160 runs |
 | `results/posthoc_panels.csv`, `results/posthoc_summary.json` | The same by panel, and the correlations and tests |
-| `review/` | Exploratory runs made after a review of the manuscript (Appendices D.3 to D.6). Not part of the protocol or of `LOCK.txt` |
+| `review/` | Further exploratory runs made after the study (Section 5.6, Appendix D.3 and Supplementary Notes 1, 3 and 4). Not part of the protocol or of `LOCK.txt` |
 | `results/review_runs.json.gz` | Results of these 1,450 runs |
 | `results/review_panels.csv`, `results/review_summary.json` | The same by panel, and the medians and tests |
-| `strengthen/` | Exploratory validation on ten new panels, preprocessing on the training period only, six-step variants and further statistical tests (Sections 5.2 and 5.5, Appendices D.2, D.7 and D.8). Not part of the protocol or of `LOCK.txt` |
+| `strengthen/` | Exploratory validation on ten new panels, preprocessing on the training period only, six-step variants and further statistical tests (Sections 5.2, 5.5 and 5.7, Appendix D.4 and Supplementary Notes 2 and 5). Not part of the protocol or of `LOCK.txt` |
 | `results/strengthen_runs.csv.gz` | Results of these runs |
 | `results/strengthen_panels.csv`, `results/strengthen_summary.json` | The same by panel, and the medians and tests |
 | `results/strengthen_stats.json`, `results/strengthen_warmup.json`, `results/strengthen_timing.json` | Bootstrap intervals, permutation and sign tests; the warm-up check; computing times |
+| `checks/` | Tests of JANET and MultiDimSPCI against literal versions of the published algorithms, the comparison with the public MultiDimSPCI code, and a repeated timing of SELC and JANET (own). Made after the study |
+| `results/multidimspci_check.json`, `results/timing_check.json` | Results of the last two |
 | `STUDY_RESULTS.md` | Short summary of the verdicts |
 | `ENVIRONMENT.txt` | Package versions (Python 3.12.10, CPU only) |
 
@@ -76,7 +78,7 @@ This recomputes the correlations and tests from `results/posthoc_runs.csv.gz`. T
 
 Main findings: the spread of the ratio of score to forecast is not related to the distance of the bad-step rate from 10%. Ridge has a better interval score than simple smoothing. A boosted-tree forecast shows no significant difference one step ahead and has fewer repeated failures six steps ahead.
 
-## Exploratory runs after the manuscript review
+## Further exploratory runs after the study
 
 `review/PLAN.md` was written before any of these runs, and `review/PLAN_HASH.txt` has its hash. The locked code is imported unchanged, and all 1,160 runs that repeat study settings equal the saved results. The plan named a Holm correction within each table. The paper corrects within each block of tests.
 
@@ -123,9 +125,21 @@ METR-LA has 8 of 40 runs in part `L`, because an outage leaves no eligible serie
 ```
 python study/test_methods.py
 python study/check_guarantee.py
+python checks/test_closest_baselines.py
 ```
 
 18 of the 19 tests in `test_methods.py` run from this repository. The other one, `test_same_as_the_code_of_the_locked_pilot`, compares the methods with earlier pilot code on a development panel. Neither is included here, so it stops with an import error.
+
+In `checks/test_closest_baselines.py`, the tests on the COVID-19 panel need the rebuilt panel and the per-run files (`results/unpack_results.py` and `results/unpack_review.py` unpack those). The other tests use simulated data.
+
+To repeat the comparison with the public MultiDimSPCI code (https://github.com/hamrel-cxu/MultiDimSPCI, commit 2b22e47), rebuild the panel and run:
+
+```
+python checks/compare_multidimspci.py export covid covid.npz
+python checks/compare_multidimspci.py run covid.npz PATH_TO_MULTIDIMSPCI results/multidimspci_check.json
+```
+
+The second command needs an environment with that code's packages (numpy 1.26 and sklearn-quantile). The step scores are equal to rounding error. The radii differ because the quantile forest there has other settings.
 
 ## Rebuild the panels and repeat the study
 
