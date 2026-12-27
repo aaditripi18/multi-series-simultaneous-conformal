@@ -1,8 +1,6 @@
-# Shared-error-level conformal calibration for multi-series forecasting
+# Shared-Error-Level Conformal Calibration for Controlling Simultaneous Coverage Failures in Multi-Series Forecasting
 
-Protocol, code and results for the paper *Shared-Error-Level Conformal Calibration for Controlling Simultaneous Coverage Failures in Multi-Series Forecasting*.
-
-The protocol was written under an earlier title of the paper, *Missing Together: Simultaneous Coverage Failures in Multi-Series Forecasting and a Calibration Method That Repairs Them*. `PROTOCOL.md` is locked and keeps that title. The archived versions up to 1.4.0 also carry earlier titles. The study and its results are the same.
+Protocol, code and results for the paper of this title.
 
 When many series are forecast together, prediction intervals that are correct for each series can still miss for many series in the same time step. This repository measures such bad steps on 29 public panels and tests shared-error-level calibration (SELC). SELC reduces each time step to one score, forecasts that score from its past, and calibrates the ratio of the two.
 
